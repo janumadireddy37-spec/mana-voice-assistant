@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mana Voice Assistant</title>
+<style>
+body{font-family:sans-serif;text-align:center;background:#e8f5e9;padding:20px}
+button{font-size:20px;padding:15px 25px;border-radius:50px;border:none;background:#2e7d32;color:white;margin:10px}
+#box{background:white;padding:20px;border-radius:20px;margin-top:20px;min-height:120px;font-size:18px}
+</style>
+</head>
+<body>
+<h1>🎤 Mana Voice Assistant</h1>
+<p>Telugu lo matladandi - Nenu vintanu</p>
+<button onclick="start()">🎤 Matladu</button>
+<div id="box">Ikkada mee mata kanipistundi...</div>
+<script>
+function start(){
+let r=new (window.SpeechRecognition||window.webkitSpeechRecognition)();
+r.lang='te-IN'; r.start();
+r.onresult=function(e){
+let t=e.results[0][0].transcript;
+document.getElementById('box').innerHTML="Nuvvu annadhi: <b>"+t+"</b><br><br>Nenu artham chesukuntunnanu...";
+let s=new SpeechSynthesisUtterance("Namaste, nenu vinnanu. Meeru "+t+" annaru");
+s.lang='te-IN'; speechSynthesis.speak(s);
+}
+}
+</script>
+</body>
+</html>
